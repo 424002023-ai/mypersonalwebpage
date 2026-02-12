@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezekiel Kent Rabino | Executive Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a059; 
+            --text-main: #2d3436;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Elegant Building Animation Background --- */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #eef2f3, #8e9eab);
+            overflow: hidden;
+        }
+
+        .city-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 300px;
+            background-repeat: repeat-x;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Using SVG for sharp, elegant building silhouettes */
+        .buildings {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300'%3E%3Cpath fill='%231a1a1a' d='M0 300h100V150h50V250h30V100h70V280h40V180h60V300h50V120h40V220h30V50h80V300h100V160h40V260h30V110h60V300z'/%3E%3C/svg%3E");
+            background-size: 1000px 300px;
+            animation: slideCity 60s linear infinite;
+        }
+
+        .buildings-back {
+            height: 400px;
+            opacity: 0.05;
+            animation: slideCity 120s linear infinite reverse;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300'%3E%3Cpath fill='%23c5a059' d='M0 300h80V100h40V200h60V50h50V250h40V120h70V300z'/%3E%3C/svg%3E");
+        }
+
+        @keyframes slideCity {
+            from { transform: translateX(0); }
+            to { transform: translateX(-1000px); }
+        }
+
+        /* --- Layout Styles --- */
+        .container-wrapper {
+            max-width: 1000px;
+            margin: 50px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 80px 40px;
+            border-radius: 30px 30px 0 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(197,160,89,0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .content-padding {
+            padding: 50px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .exp-card {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .exp-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-pill {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #e0e0e0;
+            transition: 0.3s;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .sidebar {
+            background: rgba(26, 26, 26, 0.03);
+            border-left: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .contact-link i {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-right: 15px;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+        }
+
+        @media (max-width: 850px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .sidebar { border-left: none; border-top: 1px solid #eee; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation">
+    <div class="city-layer buildings-back"></div>
+    <div class="city-layer buildings"></div>
+</div>
+
+<div class="container-wrapper">
+    <header>
+        <img src="Ezekiel Kent Amparado.jpg" alt="Ezekiel Kent Rabino" class="profile-img">
+        <h1>Ezekiel Kent Rabino</h1>
+        <p class="tagline">Bachelor of Science in Information Technology</p>
+    </header>
+
+    <div class="main-grid">
+        <div class="content-padding">
+            <section>
+                <h2>About me</h2>
+                <p>I am an adaptable BSIT student dedicated to leveraging technology to solve real-world business challenges. Throughout my academic journey. I pride myself on being a fast learner who can quickly pivot between technical implementation and strategic planning. I am looking for opportunities to contribute to a forward-thinking team where I can grow my technical expertise while delivering high-quality IT solutions.</p>
+            </section>
+
+            <section style="margin-top: 50px;">
+                <h2>Skills</h2>
+                <div class="exp-card">
+                    <span class="exp-date">PRESENT</span>
+                    <h3>Student</h3>
+                    <p style="font-style: italic; color: #666; margin-bottom: 10px;">BSIT 2.6</p>
+                    <p>Technical and creative Video Editor with expertise in transforming raw footage into high-impact visual stories.</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="content-padding sidebar">
+            <section>
+                <h2>Editing app used</h2>
+                <div class="skills-container">
+                    <span class="skill-pill">Blender< /span>
+                    <span class="skill-pill">Photoshop</span>
+                    <span class="skill-pill">AutoCad</span>
+                    <span class="skill-pill">Capcut</span>
+                </div>
+            </section>
+
+            <section style="margin-top: 50px;">
+                <h2>Connection</h2>
+                <a href="mailto:kielrabino2@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>kielrabino2@gmail.com</span>
+                </a>
+                <a href="tel:09500444989" class="contact-link">
+                    <i class="fas fa-phone"></i>
+                    <span>09500444989</span>
+                </a>
+                <a href="https://www.facebook.com/ezekielkent.rabino.9/about" target="_blank" class="contact-link">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook Profile</span>
+                </a>
+            </section>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 • Professional Portfolio • Ezekiel Kent Rabino
+</footer>
+
+</body>
+</html>
